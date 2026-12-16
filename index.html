@@ -3,370 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>캠팟 홈페이지</title>
-<meta name="claude:search" content="용인 글램핑과 야외 항아리 바베큐 캠핑장의 홈페이지 시안입니다. 해 질 녘 텐트와 항아리 바베큐 일러스트로 시작하고, 당일 바베큐·불멍텐트 요금, 객실 세 종류의 시즌별 요금, 이용안내와 환불규정, 오시는 길이 한 페이지에 이어집니다. 캠핑장, 글램핑, 펜션 소개 웹사이트에 해당합니다.">
-<meta name="description" content="용인 처인구 양지읍 글램핑 & 야외 항아리 바베큐, 캠팟. 당일 캠크닉, 불멍텐트, 객실 예약 안내.">
+<title>캠팟 - 용인 항아리 바베큐, 글램핑</title>
+<meta name="description" content="용인 글램핑 & 야외 항아리 바비큐, 숙박 부담 없이 즐기는 도심 속 힐링 캠프, 캠팟">
 <meta property="og:title" content="캠팟 - 용인 항아리 바베큐, 글램핑">
-<meta property="og:description" content="도심 속에서 숙박 부담 없이 즐기는 힐링 캠프">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101a15);--ink:light-dark(#18211c,#eef2ec);--soft:light-dark(#5b6660,#a9b5ad);--pine:#1e3b2f;--pine2:light-dark(#eef3ef,#17251e);--clay:#c2562b;--clay2:light-dark(#fbeee7,#2a1a12);--line:light-dark(#e3e8e4,#24342b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
-h2{font-size:clamp(30px,4.6vw,46px)}
-h3{font-size:22px}
-a{color:inherit}
-img,svg{max-width:100%;display:block}
-.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{color:var(--soft);max-width:62ch;margin:12px 0 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--clay);color:#fff;text-decoration:none;font-weight:700}
-.btn.ghost{background:transparent;border:2px solid currentColor}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<meta property="og:description" content="용인 글램핑 & 야외 항아리 바비큐, 숙박 부담 없이 즐기는 도심 속 힐링 캠프, 캠팟">
+<meta property="og:image" content="https://cdn.imweb.me/upload/S20260521c4d4729416b10/3b0b996c53fea.png">
+<link rel="icon" href="https://cdn.imweb.me/thumbnail/20260901/354c6889aa9c3.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body>
-
-<style>
-header{position:sticky;top:0;z-index:10;background:var(--pine);color:#fff}
-header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
-.logo{font-family:"Black Han Sans",sans-serif;font-size:26px;text-decoration:none;margin-right:auto}
-.logo small{font:500 13px "Noto Sans KR",sans-serif;opacity:.75;margin-left:8px}
-nav{display:flex;gap:22px}
-nav a{text-decoration:none;font-weight:500;opacity:.9}
-nav a:hover{opacity:1;text-decoration:underline}
-header .btn{min-height:42px;padding:0 18px}
-.menu{display:none;background:none;border:0;color:#fff;width:44px;height:44px;font-size:24px;cursor:pointer}
-@media(max-width:820px){
- nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--pine);padding:8px max(5vw,16px) 16px}
- nav.open{display:flex}
- nav a{padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
- .menu{display:block}
- header .btn{display:none}
-}
-</style>
-<header>
- <div class="wrap">
-  <a class="logo" href="#top">캠팟<small>CAMPOT</small></a>
-  <nav id="nav">
-   <a href="#special">스페셜</a>
-   <a href="#rooms">객실</a>
-   <a href="#guide">이용안내</a>
-   <a href="#location">오시는 길</a>
-  </nav>
-  <a class="btn" href="https://naver.me/xIF0Cam7" target="_blank" rel="noopener">실시간 예약</a>
-  <button class="menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
- </div>
+<body class="is-home">
+<header class="hd home" id="hd">
+<div class="hin">
+<a class="logo" href="/"><img class="lw" src="https://cdn.imweb.me/upload/S20260521c4d4729416b10/fcfd731ba8420.png" alt="캠팟 - 용인 항아리 바베큐, 글램핑"><img class="lg" src="https://cdn.imweb.me/upload/S20260521c4d4729416b10/5660e2b5f1735.png" alt="캠팟 - 용인 항아리 바베큐, 글램핑"></a>
+<nav><ul class="gnb"><li><a href="/prologue">Prologue</a></li><li><a href="/pot-bbq">Special</a><ul><li><a href="/pot-bbq">항아리 바베큐</a></li><li><a href="/camcnic">캠크닉</a></li><li><a href="/bulmung-tent">불멍텐트</a></li><li><a href="/walkingtrails">산책로</a></li><li><a href="/farm-experience">체험농장</a></li></ul></li><li><a href="/map">Rooms</a><ul><li><a href="/map">시설배치도</a></li><li><a href="/big">큰방</a></li><li><a href="/small">작은방</a></li><li><a href="/group">단체</a></li></ul></li><li><a href="/guide">Reservation</a><ul><li><a href="/guide">이용안내</a></li><li><a href="https://map.naver.com/p/entry/place/2081096086?placePath=%2Froom%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202609071627%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dcamping%26entry%3Dbmp&amp;c=15.00,0,0,0,dh" target="_blank" rel="noopener">실시간 예약</a></li><li><a href="/notice">공지사항</a></li></ul></li><li><a href="/Location">Location</a></li></ul></nav>
+<a class="rbtn" href="https://map.naver.com/p/entry/place/2081096086?placePath=%2Froom%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202609071627%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dcamping%26entry%3Dbmp&amp;c=15.00,0,0,0,dh" target="_blank" rel="noopener">실시간 예약하기</a>
+<button class="mbtn" id="mbtn" aria-label="메뉴">☰</button>
+</div>
 </header>
+<main>
 
-<style>
-.hero{position:relative;background:#2a2340;color:#fff;overflow:hidden}
-.hero svg{width:100%;height:auto;min-height:420px;object-fit:cover}
-.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(36px,7vw,96px) max(5vw,16px) 0;max-width:1240px;margin:0 auto}
-.hero h1{font-size:clamp(36px,6.4vw,68px);max-width:12ch;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.hero p{font-size:clamp(16px,2vw,20px);margin:16px 0 24px;max-width:30ch;opacity:.95}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
-.hero .ghost{color:#fff}
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--pine);color:#fff}
-.quick a{padding:18px 12px;text-align:center;text-decoration:none;font-weight:700;border-left:1px solid rgba(255,255,255,.12)}
-.quick a:first-child{border-left:0}
-.quick a span{display:block;font-weight:400;font-size:13px;opacity:.75}
-.quick a:hover{background:rgba(255,255,255,.06)}
-@media(max-width:600px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a:nth-child(3){border-left:0}.quick a{border-top:1px solid rgba(255,255,255,.12)}}
-</style>
-<section class="hero" id="top">
- <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="해 질 녘 숲 속 글램핑 텐트와 연기가 피어오르는 항아리 바베큐">
-  <defs>
-   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2447"/><stop offset=".55" stop-color="#b65a4a"/><stop offset="1" stop-color="#f2a65a"/></linearGradient>
-   <linearGradient id="jar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3a1e"/><stop offset=".45" stop-color="#b8612f"/><stop offset="1" stop-color="#5e2b15"/></linearGradient>
-   <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="1440" height="640" fill="url(#sky)"/>
-  <circle cx="1080" cy="380" r="70" fill="#ffd9a0" opacity=".85"/>
-  <path d="M0 400 Q180 300 360 360 T720 340 T1080 320 T1440 350 V640 H0Z" fill="#7b4e5e" opacity=".55"/>
-  <path d="M0 450 Q220 370 460 420 T900 400 T1440 420 V640 H0Z" fill="#4a3a4c" opacity=".8"/>
-  <g fill="#2b3a33">
-   <path d="M60 470 l30-110 30 110z"/><path d="M110 480 l38-150 38 150z"/><path d="M1250 470 l34-130 34 130z"/><path d="M1310 480 l40-160 40 160z"/><path d="M1380 470 l28-100 28 100z"/>
-  </g>
-  <path d="M0 500 Q360 470 720 490 T1440 480 V640 H0Z" fill="#1e3b2f"/>
-  <path d="M220 430 Q480 380 760 420" stroke="#3d2a22" stroke-width="2" fill="none"/>
-  <g fill="#ffd27a">
-   <circle cx="270" cy="420" r="5"/><circle cx="330" cy="408" r="5"/><circle cx="390" cy="399" r="5"/><circle cx="450" cy="394" r="5"/><circle cx="510" cy="393" r="5"/><circle cx="570" cy="396" r="5"/><circle cx="630" cy="402" r="5"/><circle cx="690" cy="410" r="5"/>
-  </g>
-  <g>
-   <ellipse cx="420" cy="565" rx="190" ry="16" fill="#132a20"/>
-   <path d="M260 560 L420 400 L580 560Z" fill="#f4ead9"/>
-   <path d="M420 400 L580 560 H470Z" fill="#d8c8ae"/>
-   <path d="M385 560 L420 470 L455 560Z" fill="#ffb347"/>
-   <circle cx="420" cy="520" r="90" fill="url(#glow)" opacity=".5"/>
-   <line x1="420" y1="400" x2="420" y2="380" stroke="#6b5a48" stroke-width="5"/>
-  </g>
-  <g>
-   <ellipse cx="760" cy="572" rx="140" ry="12" fill="#132a20"/>
-   <path d="M650 566 L760 450 L870 566Z" fill="#efe2cc"/>
-   <path d="M760 450 L870 566 H790Z" fill="#cdbb9e"/>
-   <path d="M738 566 L760 506 L782 566Z" fill="#ffc060"/>
-  </g>
-  <g>
-   <circle cx="1060" cy="560" r="110" fill="url(#glow)" opacity=".55"/>
-   <ellipse cx="1060" cy="604" rx="80" ry="10" fill="#132a20"/>
-   <path d="M1010 470 Q990 540 1012 596 H1108 Q1130 540 1110 470Z" fill="url(#jar)"/>
-   <rect x="1002" y="458" width="116" height="18" rx="9" fill="#5e2b15"/>
-   <ellipse cx="1060" cy="458" rx="52" ry="8" fill="#8a4524"/>
-   <path d="M1010 510 Q1060 522 1110 510" stroke="#e8a06a" stroke-width="3" fill="none" opacity=".6"/>
-   <path d="M1050 450 C1030 410 1080 390 1055 350 C1035 320 1075 300 1060 270" stroke="#e9dfe8" stroke-width="10" fill="none" stroke-linecap="round" opacity=".35"/>
-   <path d="M1075 448 C1095 415 1060 395 1085 360" stroke="#e9dfe8" stroke-width="7" fill="none" stroke-linecap="round" opacity=".25"/>
-  </g>
-  <g>
-   <ellipse cx="1250" cy="596" rx="46" ry="9" fill="#4b3326"/>
-   <path d="M1228 594 L1272 576 M1228 576 L1272 594" stroke="#6b4630" stroke-width="7" stroke-linecap="round"/>
-   <path d="M1250 590 C1232 570 1246 552 1250 536 C1256 552 1270 568 1250 590Z" fill="#ffb347"/>
-   <path d="M1250 590 C1242 578 1248 568 1250 560 C1254 570 1258 580 1250 590Z" fill="#ffe08a"/>
-  </g>
- </svg>
- <div class="txt">
-  <h1>용인 글램핑 &amp; 야외 항아리 바베큐</h1>
-  <p>도심 속에서 숙박 부담 없이 즐기는 힐링 캠프, 캠팟</p>
-  <div class="cta">
-   <a class="btn" href="https://naver.me/xIF0Cam7" target="_blank" rel="noopener">네이버로 예약하기</a>
-   <a class="btn ghost" href="tel:01026231886">전화 010-2623-1886</a>
-  </div>
- </div>
+<section class="hero" style="background-image:url(https://cdn.imweb.me/thumbnail/20260828/d195da27df29b.jpg)">
+<div class="hcon">
+<img class="hlogo" src="https://cdn.imweb.me/upload/S20260521c4d4729416b10/402c326195ba8.png" alt="">
+<h1>용인 글램핑 &amp; 야외 항아리 바비큐</h1>
+<p>숙박 부담 없이 즐기는 도심 속 힐링 캠프, 캠팟</p>
+<a class="obtn" href="https://naver.me/xIF0Cam7" target="_blank" rel="noopener">예약하기</a>
+</div>
 </section>
-<div class="quick">
- <a href="#rooms">글램핑<span>객실 3종</span></a>
- <a href="#bbq">캠크닉<span>당일 항아리 바베큐</span></a>
- <a href="#tent">불멍텐트<span>4시간 공간 대여</span></a>
- <a href="#trail">산책로<span>등산로 3분</span></a>
+<section class="tiles">
+<a class="fade" href="/map" style="background-image:url(https://cdn.imweb.me/thumbnail/20260901/2f3938c3a6eac.png)"><span>글램핑</span></a>
+<a class="fade" href="/pot-bbq" style="background-image:url(https://cdn.imweb.me/thumbnail/20260915/7d467e13013d7.png)"><span>캠크닉</span></a>
+<a class="fade" href="/farm-experience" style="background-image:url(https://cdn.imweb.me/thumbnail/20260901/df6d916f06ac5.png)"><span>체험장</span></a>
+<a class="fade" href="/bulmung-tent" style="background-image:url(https://cdn.imweb.me/thumbnail/20261208/ceb3b0d4bb3b1.jpg)"><span>불멍텐트</span></a>
+</section>
+<section class="acc">
+<h3>Accommodation</h3>
+<div class="accl">
+<a class="fade" href="/big"><img src="https://cdn.imweb.me/thumbnail/20260825/72c6cb458df94.jpg" alt="큰방"><span>큰방 - 10.5</span></a>
+<a class="fade" href="/small"><img src="https://cdn.imweb.me/thumbnail/20260825/ac838271f0677.png" alt="작은방"><span>작은방 - 6.8</span></a>
+<a class="fade" href="/group"><img src="https://cdn.imweb.me/thumbnail/20260825/bb64ec93e4498.png" alt="단체"><span>단체</span></a>
+</div>
+</section>
+<div class="pop" id="pop" hidden>
+<div class="popin">
+<a href="/notice"><img src="https://cdn.imweb.me/upload/S20260521c4d4729416b10/a49af2e69882c.png" alt="캠팟 매점 자유 이용권 이벤트"></a>
+<div class="popb"><button id="popday">1일 동안 보지 않음</button><button id="popx">닫기</button></div>
+</div>
 </div>
 
-<style>
-#special{background:var(--bg)}
-.sp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:36px;align-items:start}
-.card{background:var(--clay2);border-radius:20px;padding:clamp(22px,3vw,34px)}
-.card.p{background:var(--pine2)}
-.sess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
-.sess div{background:var(--bg);border-radius:14px;padding:16px}
-.sess b{display:block;font-size:14px;color:var(--soft);font-weight:500}
-.sess strong{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(26px,3.4vw,34px);color:var(--clay);margin:4px 0}
-.sess span{font-size:14px;color:var(--soft)}
-.card ul{margin:10px 0 0;padding-left:1.1em}
-.card li{margin:4px 0}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;counter-reset:s}
-.steps div{border-top:4px solid var(--clay);padding-top:10px;font-size:15px}
-.steps b{display:block;font-size:16px}
-.mini{display:grid;gap:clamp(20px,3vw,40px)}
-.tag{display:inline-block;background:var(--pine);color:#fff;border-radius:999px;font-size:13px;padding:2px 10px;margin-left:6px;vertical-align:middle;font-family:"Noto Sans KR",sans-serif}
-.note{font-size:14px;color:var(--soft);margin-top:12px}
-@media(max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="band" id="special">
- <div class="wrap">
-  <h2>당일로 즐기는 캠팟 스페셜</h2>
-  <p class="lead">예약 없이 숙박 부담도 없이, 항아리 바베큐와 불멍으로 하루를 채워보세요. 아이와 반려견과 함께 오기 좋은 곳입니다.</p>
-  <div class="sp">
-   <article class="card" id="bbq">
-    <h3>항아리 바베큐 · 캠크닉</h3>
-    <p>직원이 준비해 드리는 항아리 바베큐를 이용하거나, 매점에서 고기를 구매해 직접 구워 드실 수 있습니다.</p>
-    <div class="sess">
-     <div><b>1부</b><strong>40,000원</strong><span>12:00–16:00 · 4시간</span></div>
-     <div><b>2부</b><strong>50,000원</strong><span>17:00–22:00 · 5시간</span></div>
-    </div>
-    <ul>
-     <li>숯값: 셀프 바베큐 20,000원 / 숯+항아리 35,000원</li>
-     <li>음식은 매점에서 구매해 주세요. 외부 음식 반입은 불가합니다.</li>
-     <li>2부 이용 후 숙박을 이어가시면 최대 50% 할인 (현장 문의)</li>
-    </ul>
-    <div class="steps">
-     <div><b>숯 넣기</b>숯을 넣고 준비</div>
-     <div><b>걸기</b>고기를 일정 간격으로 걸고 뚜껑 닫기</div>
-     <div><b>기다리기</b>채소·소시지 약 20분, 고기 50–60분</div>
-     <div><b>레스팅</b>꺼낸 뒤 5분 쉬었다 드세요</div>
-    </div>
-    <p class="note">뚜껑을 열 때 뜨거운 김이 올라오니 얼굴을 떨어뜨려 주세요. 항아리가 매우 뜨거우니 장갑 두 겹과 집게를 사용하세요.</p>
-   </article>
-   <div class="mini">
-    <article class="card p" id="tent">
-     <h3>불멍텐트 <span class="tag">3동</span></h3>
-     <div class="sess">
-      <div><b>1부</b><strong>25,000원</strong><span>12:00–16:00</span></div>
-      <div><b>2부</b><strong>30,000원</strong><span>17:00–21:00</span></div>
-     </div>
-     <p class="note" style="margin:0">4시간 공간 대여. 불멍존에서 항아리 바베큐도 이용할 수 있습니다.</p>
-    </article>
-    <article class="card p" id="trail">
-     <h3>산책로</h3>
-     <p style="margin:10px 0 0">캠핑장에서 3분 거리에 등산로가 있고, 금륜사로 이어지는 길을 따라 가볍게 걸을 수 있습니다.</p>
-    </article>
-    <article class="card p">
-     <h3>체험농장 <span class="tag">준비 중</span></h3>
-     <p style="margin:10px 0 0">곧 새로운 농장 체험으로 찾아뵙겠습니다.</p>
-    </article>
-   </div>
-  </div>
- </div>
-</section>
-
-<style>
-#rooms{background:var(--pine);color:#fff}
-#rooms .lead{color:rgba(255,255,255,.78)}
-.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:36px}
-.room{background:rgba(255,255,255,.06);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.room svg{width:100%;height:auto;background:#2c5040}
-.room .in{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
-.room .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;opacity:.85}
-.price{display:grid;gap:8px}
-.price div{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;align-items:center;gap:10px;font-size:14px}
-.price i{display:block;height:10px;border-radius:5px;background:var(--clay)}
-.price b{font-size:16px}
-.amen{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;font-size:15px;color:rgba(255,255,255,.85)}
-.amen strong{color:#fff}
-@media(max-width:900px){.rooms{grid-template-columns:minmax(0,1fr)}.amen{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="rooms">
- <div class="wrap">
-  <h2>글램핑 객실</h2>
-  <p class="lead">체크인 15:00 · 체크아웃 다음 날 11:00. 모든 객실에 냉난방과 취사도구가 갖춰져 있습니다.</p>
-  <div class="rooms" id="roomList"></div>
-  <div class="amen">
-   <p><strong>객실 비품</strong><br>세면도구, 드라이기, 수건, 전자레인지, 냉장고, TV, 침대, 식탁, 조리도구, 냉난방</p>
-   <p><strong>추가 요금</strong><br>인원 추가 1인 15,000원 (4인 가족 예약 시 아이 2명 무료) · 침구 추가 20,000원<br>바베큐: 셀프 숯 20,000원 · 매점 항아리 바베큐(숯+항아리) 35,000원 · 외부 음식 반입 시(숯+항아리+S고리 대여) 50,000원</p>
-  </div>
- </div>
-</section>
-
-<style>
-#guide .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:36px}
-#guide .box{border-top:4px solid var(--pine);padding-top:14px}
-#guide .box ul{margin:8px 0 0;padding-left:1.1em}
-#guide .box li{margin:5px 0}
-.refund{margin-top:44px;background:var(--clay2);border-radius:20px;padding:clamp(22px,3vw,34px)}
-.bars{display:grid;gap:6px;margin-top:16px}
-.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.5em;align-items:center;gap:10px;font-size:14px}
-.bars span:nth-child(2){height:14px;border-radius:7px;background:var(--line);overflow:hidden}
-.bars span:nth-child(2) i{display:block;height:100%;background:var(--clay)}
-.bars b{text-align:right}
-@media(max-width:860px){#guide .grid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="guide">
- <div class="wrap">
-  <h2>이용안내</h2>
-  <p class="lead">예약은 네이버 예약 또는 전화(010-2623-1886, 09:00–18:00)로 받습니다. 입금자명이 예약자명과 다르면 전화로 알려주세요.</p>
-  <div class="grid">
-   <div class="box">
-    <h3>입·퇴실</h3>
-    <ul>
-     <li>입실 15:00–22:00. 22시 이후 도착은 미리 연락 주세요. 연락 없이 늦으면 입실이 어려울 수 있습니다.</li>
-     <li>퇴실 11:00. 객실 점검 후 키를 반납해 주세요.</li>
-     <li>정숙 시간 22:00–07:00, 23시 이후 바베큐장 이용 불가</li>
-     <li>캠핑장 안에서는 시속 20km 이하로 서행해 주세요.</li>
-    </ul>
-   </div>
-   <div class="box">
-    <h3>반려견 동반</h3>
-    <ul>
-     <li>추가 요금: 소형견 20,000원, 대형견 30,000원 (대형견 기저귀 제공)</li>
-     <li>울타리 안에서는 목줄을 풀 수 있지만 매너벨트는 꼭 착용해 주세요.</li>
-     <li>텐트 안 출입은 안 됩니다.</li>
-     <li>과도하게 짖거나 기물을 파손하면 퇴실 요청 및 배상이 있을 수 있습니다.</li>
-    </ul>
-   </div>
-   <div class="box">
-    <h3>꼭 지켜주세요</h3>
-    <ul>
-     <li>미성년자는 보호자와 함께 이용해 주세요.</li>
-     <li>객실 내 흡연과 실내 고기 굽기(삼겹살, 튀김 등)는 금지입니다.</li>
-     <li>텐트 안 화기·폭죽 사용 금지. 소화기와 비상구 위치를 확인해 주세요.</li>
-     <li>최대 인원 초과 시 입실과 환불이 불가합니다.</li>
-     <li>쓰레기는 지정된 곳에 분리배출해 주세요.</li>
-    </ul>
-   </div>
-  </div>
-  <div class="refund">
-   <h3>환불 규정 (취소 수수료)</h3>
-   <div class="bars" id="refund"></div>
-   <p class="note">환불은 입금자 명의로 송금 수수료를 빼고 진행됩니다.</p>
-  </div>
- </div>
-</section>
-
-<style>
-#location{background:var(--pine2)}
-.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:center}
-.addr{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin:0 0 6px}
-.loc .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.loc .ghost{color:var(--ink)}
-.copy{border:0;background:none;color:var(--clay);font:inherit;font-weight:700;cursor:pointer;min-height:44px;padding:0}
-@media(max-width:820px){.loc{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="location">
- <div class="wrap">
-  <h2>오시는 길</h2>
-  <div class="loc">
-   <div>
-    <p class="addr">경기도 용인시 처인구 양지읍 교동로18번길 86</p>
-    <button class="copy" id="copyAddr">주소 복사</button>
-    <p style="margin:8px 0 0">예약 문의 010-2623-1886 · campot1886@gmail.com</p>
-    <div class="cta">
-     <a class="btn" href="https://naver.me/xIF0Cam7" target="_blank" rel="noopener">네이버 지도에서 보기</a>
-     <a class="btn ghost" href="https://www.instagram.com/campot_glamping/" target="_blank" rel="noopener">인스타그램</a>
-    </div>
-   </div>
-   <svg viewBox="0 0 480 260" role="img" aria-label="캠팟 로고 모양의 텐트와 항아리 그림">
-    <rect width="480" height="260" rx="20" fill="#1e3b2f"/>
-    <path d="M0 200 Q240 170 480 195 V260 H0Z" fill="#2c5040"/>
-    <path d="M120 200 L200 110 L280 200Z" fill="#f4ead9"/><path d="M200 110 L280 200 H225Z" fill="#d8c8ae"/>
-    <path d="M186 200 L200 165 L214 200Z" fill="#ffb347"/>
-    <path d="M330 140 Q318 175 332 205 H388 Q402 175 390 140Z" fill="#b8612f"/>
-    <rect x="324" y="132" width="72" height="12" rx="6" fill="#5e2b15"/>
-    <path d="M360 128 C348 105 372 92 358 70" stroke="#e9dfe8" stroke-width="6" fill="none" stroke-linecap="round" opacity=".5"/>
-   </svg>
-  </div>
- </div>
-</section>
-
-<style>
-footer{background:#13261d;color:rgba(255,255,255,.72);font-size:14px}
-footer .logo{color:#fff;display:inline-block;margin-bottom:10px}
-footer p{margin:4px 0}
-</style>
-<footer class="band">
- <div class="wrap">
-  <a class="logo" href="#top">캠팟</a>
-  <p>농업회사법인 주식회사 탑그린 · 대표 전재웅</p>
-  <p>사업자등록번호 843-87-01557 · 통신판매업신고 제2026-용인처인-01773호</p>
-  <p>경기도 용인시 처인구 양지읍 교동로18번길 86 · 010-2623-1886 · campot1886@gmail.com</p>
-  <p style="margin-top:12px">© 2026 캠팟 - 용인 항아리 바베큐, 글램핑</p>
- </div>
+</main>
+<footer class="ft">
+<div class="fin">
+<div class="fcols">
+<div class="finfo">
+<h5>Location</h5><p>경기도 용인시 처인구 양지읍 교동로18번길86</p>
+<h5>Bank</h5><p>기업 119-237920-04-017 농업회사법인 주식회사 탑그린</p>
+<h5>Reservation</h5><p>Tel <a href="tel:01026231886">010-2623-1886</a></p>
+</div>
+<ul class="fmenu"><li><a href="/prologue">Prologue</a></li><li><a href="/pot-bbq">Special</a><ul><li><a href="/pot-bbq">항아리 바베큐</a></li><li><a href="/camcnic">캠크닉</a></li><li><a href="/bulmung-tent">불멍텐트</a></li><li><a href="/walkingtrails">산책로</a></li><li><a href="/farm-experience">체험농장</a></li></ul></li><li><a href="/map">Rooms</a><ul><li><a href="/map">시설배치도</a></li><li><a href="/big">큰방</a></li><li><a href="/small">작은방</a></li><li><a href="/group">단체</a></li></ul></li><li><a href="/guide">Reservation</a><ul><li><a href="/guide">이용안내</a></li><li><a href="https://map.naver.com/p/entry/place/2081096086?placePath=%2Froom%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202609071627%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dcamping%26entry%3Dbmp&amp;c=15.00,0,0,0,dh" target="_blank" rel="noopener">실시간 예약</a></li><li><a href="/notice">공지사항</a></li></ul></li><li><a href="/Location">Location</a></li></ul>
+</div>
+<div class="fbiz">
+<p>상호명: 농업회사법인 주식회사 탑그린 &nbsp; 대표자: 전재웅</p>
+<p>사업장주소: 경기 용인시 처인구 양지읍 교동로18번길86 (양지리) 캠팟 &nbsp; 연락처: 010-2623-1886</p>
+<p>사업자등록번호: 8438701557</p>
+<p>통신판매업신고번호: 제2026-용인처인-01773호 &nbsp; 대표자 이메일: campot1886@gmail.com</p>
+<a class="insta" href="https://www.instagram.com/campot_glamping/" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+<p class="copy">Copyright © 2026 캠팟 - 용인 항아리 바베큐, 글램핑 All rights reserved.</p>
+</div>
+</div>
 </footer>
-
-<script>
-{
-const rooms=[
- {n:'큰방',size:'34.7㎡ (10.5평)',no:'2·3·4·7·8호',cap:'기준 2인 · 최대 5인',p:[180000,250000,300000],w:1},
- {n:'작은방',size:'22.4㎡ (6.8평)',no:'1·9호',cap:'기준 2인 · 최대 4인',p:[150000,200000,250000],w:.7},
- {n:'단체',size:'6.8평 2동 연결',no:'5·6호',cap:'기준 4인 · 최대 10인',p:[300000,400000,500000],w:1.4}
-];
-const max=500000,season=['비수기','준성수기','성수기'];
-const won=v=>v.toLocaleString('ko-KR')+'원';
-const pic=r=>{const s=r.w,c=r.n==='단체';const t=(x,k)=>`<g transform="translate(${x} 0) scale(${k})"><path d="M-60 150 L0 60 L60 150Z" fill="#f4ead9"/><path d="M0 60 L60 150 H18Z" fill="#d8c8ae"/><path d="M-12 150 L0 118 L12 150Z" fill="#ffb347"/></g>`;
- return `<svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#2c5040"/><path d="M0 150 Q200 135 400 148 V170 H0Z" fill="#1e3b2f"/>${c?t(150,1)+t(250,1):t(200,.8+s*.3)}</svg>`};
-document.getElementById('roomList').innerHTML=rooms.map(r=>`<article class="room">${pic(r)}<div class="in"><h3>${r.n}</h3><div class="meta"><span>${r.size}</span><span>${r.no}</span><span>${r.cap}</span></div><div class="price">${r.p.map((v,i)=>`<div><span>${season[i]}</span><i style="width:${v/max*100}%"></i><b>${won(v)}</b></div>`).join('')}</div><a class="btn" href="https://naver.me/xIF0Cam7" target="_blank" rel="noopener" style="margin-top:auto">${r.n} 예약하기</a></div></article>`).join('');
-const rf=[['10일 전 이상',0]];
-for(let d=9;d>=2;d--)rf.push([d+'일 전',(10-d)*10]);
-rf.push(['1일 전',90],['이용 당일',100]);
-document.getElementById('refund').innerHTML=rf.map(([l,v])=>`<div><span>${l}</span><span><i style="width:${v}%"></i></span><b>${v}%</b></div>`).join('');
-const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
-btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
-nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
-const ca=document.getElementById('copyAddr');
-ca.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('경기도 용인시 처인구 양지읍 교동로18번길 86');ca.textContent='복사했어요'}catch(e){ca.textContent='주소를 길게 눌러 복사해 주세요'}});
-}
-</script>
+<script src="/site.js"></script>
 </body>
 </html>
