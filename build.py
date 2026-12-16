@@ -17,7 +17,7 @@ MENU = [
 
 
 def href(u):
-    return u if u.startswith("http") else "/" + u
+    return u if u.startswith("http") else u
 
 
 def ext(u):
@@ -31,7 +31,7 @@ def header(home):
         items += f'<li><a href="{href(url)}">{name}</a>{"<ul>" + subs + "</ul>" if sub else ""}</li>'
     return f'''<header class="hd{' home' if home else ''}" id="hd">
 <div class="hin">
-<a class="logo" href="/"><img class="lw" src="{UP}fcfd731ba8420.png" alt="캠팟 - 용인 항아리 바베큐, 글램핑"><img class="lg" src="{UP}5660e2b5f1735.png" alt="캠팟 - 용인 항아리 바베큐, 글램핑"></a>
+<a class="logo" href="./"><img class="lw" src="{UP}fcfd731ba8420.png" alt="캠팟 - 용인 항아리 바베큐, 글램핑"><img class="lg" src="{UP}5660e2b5f1735.png" alt="캠팟 - 용인 항아리 바베큐, 글램핑"></a>
 <nav><ul class="gnb">{items}</ul></nav>
 <a class="rbtn" href="{NAVER}" target="_blank" rel="noopener">실시간 예약하기</a>
 <button class="mbtn" id="mbtn" aria-label="메뉴">☰</button>
@@ -80,7 +80,7 @@ def page(file, title, body, home=False, desc="용인 글램핑 & 야외 항아�
 <meta property="og:image" content="{UP}3b0b996c53fea.png">
 <link rel="icon" href="{IMG}20260901/354c6889aa9c3.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body{' class="is-home"' if home else ''}>
 {header(home)}
@@ -88,7 +88,7 @@ def page(file, title, body, home=False, desc="용인 글램핑 & 야외 항아�
 {body}
 </main>
 {footer()}
-<script src="/site.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
 '''
@@ -125,22 +125,22 @@ home = f'''
 </div>
 </section>
 <section class="tiles">
-<a class="fade" href="/map" style="background-image:url({IMG}20260901/2f3938c3a6eac.png)"><span>글램핑</span></a>
-<a class="fade" href="/pot-bbq" style="background-image:url({IMG}20260915/7d467e13013d7.png)"><span>캠크닉</span></a>
-<a class="fade" href="/farm-experience" style="background-image:url({IMG}20260901/df6d916f06ac5.png)"><span>체험장</span></a>
-<a class="fade" href="/bulmung-tent" style="background-image:url({IMG}20261208/ceb3b0d4bb3b1.jpg)"><span>불멍텐트</span></a>
+<a class="fade" href="map" style="background-image:url({IMG}20260901/2f3938c3a6eac.png)"><span>글램핑</span></a>
+<a class="fade" href="pot-bbq" style="background-image:url({IMG}20260915/7d467e13013d7.png)"><span>캠크닉</span></a>
+<a class="fade" href="farm-experience" style="background-image:url({IMG}20260901/df6d916f06ac5.png)"><span>체험장</span></a>
+<a class="fade" href="bulmung-tent" style="background-image:url({IMG}20261208/ceb3b0d4bb3b1.jpg)"><span>불멍텐트</span></a>
 </section>
 <section class="acc">
 <h3>Accommodation</h3>
 <div class="accl">
-<a class="fade" href="/big"><img src="{IMG}20260825/72c6cb458df94.jpg" alt="큰방"><span>큰방 - 10.5</span></a>
-<a class="fade" href="/small"><img src="{IMG}20260825/ac838271f0677.png" alt="작은방"><span>작은방 - 6.8</span></a>
-<a class="fade" href="/group"><img src="{IMG}20260825/bb64ec93e4498.png" alt="단체"><span>단체</span></a>
+<a class="fade" href="big"><img src="{IMG}20260825/72c6cb458df94.jpg" alt="큰방"><span>큰방 - 10.5</span></a>
+<a class="fade" href="small"><img src="{IMG}20260825/ac838271f0677.png" alt="작은방"><span>작은방 - 6.8</span></a>
+<a class="fade" href="group"><img src="{IMG}20260825/bb64ec93e4498.png" alt="단체"><span>단체</span></a>
 </div>
 </section>
 <div class="pop" id="pop" hidden>
 <div class="popin">
-<a href="/notice"><img src="{UP}a49af2e69882c.png" alt="캠팟 매점 자유 이용권 이벤트"></a>
+<a href="notice"><img src="{UP}a49af2e69882c.png" alt="캠팟 매점 자유 이용권 이벤트"></a>
 <div class="popb"><button id="popday">1일 동안 보지 않음</button><button id="popx">닫기</button></div>
 </div>
 </div>
@@ -285,7 +285,7 @@ notice = banner(IMG + "20260828/4ed84eb6b5448.png", "Reservation", "예약안내
 <section class="wrap board">
 <h3>공지사항</h3>
 <table><tr><th>No</th><th>제목</th><th>글쓴이</th><th>작성시간</th></tr>
-<tr><td>1</td><td><a href="/notice-review-event">캠팟 영수증 리뷰 이벤트 | 매점 자유 이용권 증정</a></td><td>관리자</td><td>2026-09-12</td></tr></table>
+<tr><td>1</td><td><a href="notice-review-event">캠팟 영수증 리뷰 이벤트 | 매점 자유 이용권 증정</a></td><td>관리자</td><td>2026-09-12</td></tr></table>
 </section>'''
 page("notice", "공지사항", notice)
 
@@ -303,7 +303,7 @@ post = banner(IMG + "20260828/4ed84eb6b5448.png", "Reservation", "예약안내")
 <h4>이벤트 혜택</h4>
 <p>네이버 영수증 리뷰 작성 → 5,000원 매점 자유 이용권</p>
 <p>네이버 영수증 리뷰 + 클립 작성 → 10,000원 매점 자유 이용권</p>
-<a class="gbtn" href="/notice">목록</a>
+<a class="gbtn" href="notice">목록</a>
 </section>'''
 page("notice-review-event", "캠팟 영수증 리뷰 이벤트", post)
 
